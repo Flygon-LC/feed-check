@@ -13,10 +13,19 @@ function show(name,r,msg=''){
  for(const [value,text] of [[r.count,'Products'],[r.clean,'No flags'],[r.review,'Review'],[r.fix,'Fix']]){
  const block=create('div','');block.append(create('strong',String(value)),text);stats.append(block)}
  const items=create('div','','items');
- for(const n of r.notes.slice(0,100)){
- const row=create('div','','row');row.append(create('b','Row '+n.record),create('span',n.id),create('span',n.level,n.level.toLowerCase()),create('span',n.field+' · '+n.reason));items.append(row)}
+ const addRows=(slice)=>{
+  for(const n of slice){
+   const row=create('div','','row');row.append(create('b','Row '+n.record),create('span',n.id),create('span',n.level,n.level.toLowerCase()),create('span',n.field+' · '+n.reason));items.append(row);
+  }
+ };
+ addRows(r.notes.slice(0,25));
+ if(r.notes.length>25){
+  const cap=Math.min(100,r.notes.length);
+  const btn=create('button','Show '+cap+' of '+r.notes.length+' issues','more');btn.type='button';
+  btn.onclick=()=>{btn.remove();addRows(r.notes.slice(25,cap));if(r.notes.length>100)items.append(create('p','Showing the first 100 issues. Export fixes CSV for all '+r.notes.length+'.'))};
+  items.append(btn);
+ }
  if(!r.notes.length)items.append(create('p','No issues in these checks. Review the images and landing pages before publishing.'));
- if(r.notes.length>100)items.prepend(create('p','Showing the first 100 issues. Export the full list for all '+r.notes.length+'.'));
  report.append(stats,items);
 }
 show('Example catalog',audit(example));
