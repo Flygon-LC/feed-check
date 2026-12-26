@@ -1,0 +1,8 @@
+node_modules/
+.env*
+.railway/
+*.log
+reports/
+*.csv
+*.tsv
+!public/sample.csv

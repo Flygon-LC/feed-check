@@ -1,0 +1,7 @@
+id,title,description,price,availability,link,image_link,color,size,item_group_id
+tee-oak-s,Oak shirt,Lightweight cotton tee,27.00 USD,in_stock,https://shop.example/oak?size=s,https://shop.example/oak.jpg,Oak,S,oak
+tee-oak-m,Oak shirt,Lightweight cotton tee,27.00 USD,in_stock,https://shop.example/oak?size=m,https://shop.example/oak.jpg,Oak,M,oak
+tee-oak-l,Oak shirt,Lightweight cotton tee,27.00 USD,out_of_stock,https://shop.example/oak?size=m,https://shop.example/oak.jpg,Oak,L,oak
+mug-1,Brush mug,"Ceramic, glazed",18.00 USD,in_stock,https://shop.example/mug,/mug.jpg,,,
+hat-navy,Navy cap,Cotton hat,24.00 USD,in_stock,https://shop.example/hat,https://shop.example/hat.jpg,,,
+tote,Market tote,Cotton canvas,28,in_stock,https://shop.example/tote,https://shop.example/tote.jpg,,,

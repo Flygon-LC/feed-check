@@ -1,0 +1,1 @@
+{"name":"catalog-feed-check","version":"1.0.0","type":"module","private":true,"description":"Check US shopping feeds in the browser or CI","engines":{"node":">=22"},"scripts":{"start":"node server.mjs","test":"node --test test.mjs","check":"node check.mjs"}}

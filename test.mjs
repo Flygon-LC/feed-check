@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {parse,audit,issuesCSV} from './public/audit.mjs';
+const data=fs.readFileSync('public/sample.csv','utf8').trim();
+const base=data.split('\n').slice(0,3).join('\n');
+test('mixed example',()=>{const r=audit(data);assert.deepEqual([r.count,r.clean,r.fix,r.review,r.inStock],[6,3,2,1,5]);});
+test('tab separated BOM, CRLF and line breaks',()=>{const r=audit('\ufeff'+base.replaceAll(',','\t').replaceAll('\n','\r\n').replace('Oak shirt','"Oak\n""shirt"""'));assert.equal(r.clean,2)});
+test('duplicates include the initial row',()=>assert.equal(audit(base.replace('tee-oak-m','tee-oak-s')).fix,2));
+test('invalid data fails closed',()=>{for (const x of ['',base+',',base+' "',base.replace('description','thing'),base.replace('description','title')])assert.throws(()=>parse(x))});
+test('formula-like ids are escaped',()=>{const f=issuesCSV(audit(base.replace('tee-oak-s','=3').replace('27.00 USD','0.00 USD')).notes);assert.ok(f.includes("'=3"))});
+test('bad schemes and impossible prices',()=>assert.equal(audit(base.replace('https:', 'javascript:').replaceAll('27.00 USD','-7 USD')).fix,2));

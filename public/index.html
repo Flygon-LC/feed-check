@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog Feed Check | Free CSV and TSV checker for shopping feeds</title>
+<meta name="description" content="Check a US retail feed for duplicate variants, broken price formats, stock values and missing fields. Your catalog stays in your browser."><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"></head>
+<body><header><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Catalog Feed Check</a><a href="https://github.com/Flygon-LC/feed-check">Source code <span aria-hidden="true">↗</span></a></header>
+<main><section class="lead"><div><p class="tag">US RETAIL &nbsp; / &nbsp; CSV + TSV</p><h1>Catch catalog errors<br>before you publish.</h1><p>Spot duplicate IDs, missing fields, price mistakes and variants that share a link. Your file stays in this browser.</p></div>
+<div class="actions"><label for="file" id="picker"><svg width="23" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M6 9l6-6 6 6M4 14v6h16v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Choose a feed<input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label>
+<small>Up to 10,000 products or 5 MB</small><a href="/sample.csv" download>Download an example</a></div></section>
+<noscript>Enable JavaScript to check a file here, or run the offline command described in the source code.</noscript>
+<section class="results" aria-labelledby="name"><div class="top"><h2 id="name">Example catalog</h2><button type="button" id="restore" hidden>Show example</button><button type="button" id="save" disabled>Export fixes ↓</button></div>
+<p id="error" role="alert" hidden></p>
+<div id="report" aria-live="polite">
+<div class="stats"><div><strong>6</strong>Products</div><div><strong>3</strong>No flags</div><div><strong>1</strong>Review</div><div><strong>2</strong>Fix</div></div>
+<div class="items"><div class="row"><b>Row 4</b><span>tee-oak-l</span><span>Review</span><span>Check the link to the large size.</span></div><div class="row"><b>Row 5</b><span>mug-1</span><span>Fix</span><span>Use an absolute image URL.</span></div><div class="row"><b>Row 7</b><span>tote</span><span>Fix</span><span>Add USD to the price.</span></div></div>
+</div></section>
+<section class="help"><h2>What gets checked?</h2><p>Use a header row with <code>id, title, description, link, image_link, price, availability</code>. Add <code>sale_price, color, size, item_group_id</code> for promotion and variant checks. Use US dollars. Row numbers count records, including the header.</p><p>This checks common issues in Google and Pinterest feeds. It never visits a link, tests image dimensions, verifies live inventory or guarantees platform approval.</p></section></main>
+<footer><span>Built by <a href="https://flygonlc.com/">Flygon LC</a></span><a href="https://tools.flygonlc.com/planner/">Check sale margins ↗</a></footer><script type="module" src="/app.mjs"></script></body></html>
